@@ -9,7 +9,7 @@ const port = 8080;
 const db = new sqlite3.Database('./db/database.sqlite');
 
 // Middleware to handle URL-encoded form data and raw POST data
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'Public')));
 app.use(express.urlencoded({ extended: true }));  // Handles form data in the URL-encoded format
 
 //me
@@ -58,17 +58,17 @@ app.use((req, res, next) => {
 
 // Home route (index.html)
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(__dirname, 'Public', 'index.html'));
 });
 
 // Serve start.html directly from the static folder
 app.get('/start', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'start.html'));
+  res.sendFile(path.join(__dirname, 'Public', 'start.html'));
 });
 
 // Serve the results.html page
 app.get('/results', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'results.html'));
+  res.sendFile(path.join(__dirname, 'Public', 'results.html'));
 });
 
 // Serve race results as JSON for the frontend to fetch
@@ -110,3 +110,4 @@ app.use((req, res) => {
 app.listen(port, () => {
   console.log(`Race Timer app running at http://localhost:${port}`);
 });
+
